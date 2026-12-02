@@ -1,0 +1,10 @@
+namespace HealthSync.Doctors.Application.Contracts;
+
+public sealed record DoctorUpdated(
+    Guid DoctorId,
+    string FirstName,
+    string LastName,
+    string Email,
+    string Specialty,
+    string LicenseNumber,
+    string Phone);
