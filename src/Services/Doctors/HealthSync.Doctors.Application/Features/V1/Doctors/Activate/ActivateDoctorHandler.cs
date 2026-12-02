@@ -1,0 +1,28 @@
+using BuildingBlocks.Abstraction.Persistence.UnitOfWork;
+using FluentValidation;
+using HealthSync.Doctors.Application.Abstractions;
+using HealthSync.Doctors.Application.Contracts;
+using HealthSync.Doctors.Domain.Exceptions;
+using MassTransit;
+
+namespace HealthSync.Doctors.Application.Features.V1.Doctors.Activate;
+
+public sealed class ActivateDoctorHandler(
+    IDoctorRepository doctorRepository,
+    IUnitOfWork unitOfWork,
+    IPublishEndpoint publishEndpoint,
+    IValidator<ActivateDoctorRequest> validator)
+{
+    public async Task<DoctorResponse> HandleAsync(ActivateDoctorRequest request, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        await validator.ValidateAndThrowAsync(request, cancellationToken);
+        var doctor = await doctorRepository.GetByIdAsync(request.DoctorId, cancellationToken)
+            ?? throw new DoctorNotFoundException(request.DoctorId);
+        doctor.Activate();
+        await doctorRepository.UpdateAsync(doctor, cancellationToken);
+        await publishEndpoint.Publish(new DoctorActivated(doctor.Id), cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        return DoctorResponse.From(doctor);
+    }
+}
