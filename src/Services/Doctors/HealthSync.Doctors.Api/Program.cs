@@ -1,9 +1,11 @@
+using BuildingBlocks.Logging;
 using HealthSync.Doctors.Api.Endpoints;
 using HealthSync.Doctors.Application;
 
 using HealthSync.Doctors.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Host.UseHealthSyncSerilog();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddDoctorsApplication();
 builder.Services.AddSwaggerGen();

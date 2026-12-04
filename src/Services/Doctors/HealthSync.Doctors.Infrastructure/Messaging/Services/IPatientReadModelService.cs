@@ -5,11 +5,11 @@ namespace HealthSync.Doctors.Infrastructure.Messaging.Services;
 public interface IPatientReadModelService
 {
     Task CreateAsync(
-        UpdatePatientOrCreate message,
+        SetPatient message,
         CancellationToken cancellationToken);
 
     Task<bool> UpdateAsync(
-        UpdatePatientOrCreate message,
+        SetPatient message,
         CancellationToken cancellationToken);
 
     Task<bool> DeactivateAsync(
