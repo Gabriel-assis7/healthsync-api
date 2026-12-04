@@ -11,7 +11,7 @@ public sealed class PatientReadModelService(
     IPublishEndpoint publishEndpoint) : IPatientReadModelService
 {
     public async Task CreateAsync(
-        UpdatePatientOrCreate message,
+        SetPatient message,
         CancellationToken cancellationToken)
     {
         var patient = new PatientReadModel(
@@ -32,7 +32,7 @@ public sealed class PatientReadModelService(
     }
 
     public async Task<bool> UpdateAsync(
-        UpdatePatientOrCreate message,
+        SetPatient message,
         CancellationToken cancellationToken)
     {
         var patient = await context.PatientReadModels

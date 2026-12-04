@@ -16,6 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\BuildingBlocks.Logging\BuildingBlocks.Logging.csproj" />
     <ProjectReference Include="..\HealthSync.Doctors.Application\HealthSync.Doctors.Application.csproj" />
     <ProjectReference Include="..\HealthSync.Doctors.Infrastructure\HealthSync.Doctors.Infrastructure.csproj" />
   </ItemGroup>

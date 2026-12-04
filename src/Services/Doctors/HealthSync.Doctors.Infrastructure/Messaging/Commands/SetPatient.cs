@@ -1,6 +1,6 @@
 namespace HealthSync.Doctors.Infrastructure.Messaging.Commands;
 
-public class UpdatePatientOrCreate
+public class SetPatient
 {
     public Guid PatientId { get; set; }
     public required string FirstName { get; set; }

@@ -43,6 +43,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HealthSync.Appointments.Inf
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuildingBlocks.Abstraction", "src\BuildingBlocks\BuildingBlocks.Abstraction\BuildingBlocks.Abstraction.csproj", "{E93F5C36-ADC7-4838-A271-AC3F6090A8E1}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuildingBlocks.Logging", "src\BuildingBlocks\BuildingBlocks.Logging\BuildingBlocks.Logging.csproj", "{465CF330-CB10-41DC-AA59-45C6226B45E8}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -221,6 +223,18 @@ Global
 		{E93F5C36-ADC7-4838-A271-AC3F6090A8E1}.Release|x64.Build.0 = Release|Any CPU
 		{E93F5C36-ADC7-4838-A271-AC3F6090A8E1}.Release|x86.ActiveCfg = Release|Any CPU
 		{E93F5C36-ADC7-4838-A271-AC3F6090A8E1}.Release|x86.Build.0 = Release|Any CPU
+		{465CF330-CB10-41DC-AA59-45C6226B45E8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{465CF330-CB10-41DC-AA59-45C6226B45E8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{465CF330-CB10-41DC-AA59-45C6226B45E8}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{465CF330-CB10-41DC-AA59-45C6226B45E8}.Debug|x64.Build.0 = Debug|Any CPU
+		{465CF330-CB10-41DC-AA59-45C6226B45E8}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{465CF330-CB10-41DC-AA59-45C6226B45E8}.Debug|x86.Build.0 = Debug|Any CPU
+		{465CF330-CB10-41DC-AA59-45C6226B45E8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{465CF330-CB10-41DC-AA59-45C6226B45E8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{465CF330-CB10-41DC-AA59-45C6226B45E8}.Release|x64.ActiveCfg = Release|Any CPU
+		{465CF330-CB10-41DC-AA59-45C6226B45E8}.Release|x64.Build.0 = Release|Any CPU
+		{465CF330-CB10-41DC-AA59-45C6226B45E8}.Release|x86.ActiveCfg = Release|Any CPU
+		{465CF330-CB10-41DC-AA59-45C6226B45E8}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -245,5 +259,6 @@ Global
 		{D7AB9D53-2F40-4DF2-B32C-F59C11DA0316} = {18CD5D4C-C90B-F91A-C84E-055041F9F9F9}
 		{83AC4D89-F284-40E3-BFA2-CDB79AB5FFCA} = {18CD5D4C-C90B-F91A-C84E-055041F9F9F9}
 		{E93F5C36-ADC7-4838-A271-AC3F6090A8E1} = {90298CBA-BD6F-3A0A-69D5-97CAD7B05E7E}
+		{465CF330-CB10-41DC-AA59-45C6226B45E8} = {90298CBA-BD6F-3A0A-69D5-97CAD7B05E7E}
 	EndGlobalSection
 EndGlobal

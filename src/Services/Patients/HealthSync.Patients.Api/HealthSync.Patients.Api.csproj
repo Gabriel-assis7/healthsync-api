@@ -12,10 +12,12 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
 
+
     <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\BuildingBlocks.Logging\BuildingBlocks.Logging.csproj" />
     <ProjectReference Include="..\HealthSync.Patients.Application\HealthSync.Patients.Application.csproj" />
     <ProjectReference Include="..\HealthSync.Patients.Infrastructure\HealthSync.Patients.Infrastructure.csproj" />
   </ItemGroup>

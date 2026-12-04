@@ -1,8 +1,10 @@
+using BuildingBlocks.Logging;
 using HealthSync.Appointments.Application;
 using HealthSync.Appointments.Api.Endpoints;
 using HealthSync.Appointments.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Host.UseHealthSyncSerilog();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
