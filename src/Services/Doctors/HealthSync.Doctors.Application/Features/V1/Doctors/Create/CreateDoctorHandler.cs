@@ -73,7 +73,10 @@ public class CreateDoctorHandler(
                 doctor.Email,
                 doctor.Specialty,
                 doctor.LicenseNumber,
-                doctor.PhoneNumber),
+                doctor.PhoneNumber)
+            {
+                AggregateVersion = doctor.AggregateVersion
+            },
             cancellationToken);
 
     private static Doctor GetDoctorData(CreateDoctorRequest request)

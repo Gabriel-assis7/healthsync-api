@@ -27,6 +27,11 @@ public sealed class DoctorDbContext(DbContextOptions<DoctorDbContext> options)
 
             entity.HasKey(doctor => doctor.Id);
 
+            entity.Property(doctor => doctor.AggregateVersion)
+                .HasDefaultValue(1)
+                .IsConcurrencyToken()
+                .IsRequired();
+
             entity.Property(doctor => doctor.FirstName)
                 .HasMaxLength(100)
                 .IsRequired();
@@ -69,6 +74,10 @@ public sealed class DoctorDbContext(DbContextOptions<DoctorDbContext> options)
         {
             entity.ToTable("doctor_availabilities");
             entity.HasKey(availability => availability.Id);
+            entity.Property(availability => availability.AggregateVersion)
+                .HasDefaultValue(1)
+                .IsConcurrencyToken()
+                .IsRequired();
             entity.Property(availability => availability.StartAt).IsRequired();
             entity.Property(availability => availability.EndAt).IsRequired();
             entity.Property(availability => availability.CreatedAt).IsRequired();
@@ -85,6 +94,11 @@ public sealed class DoctorDbContext(DbContextOptions<DoctorDbContext> options)
             entity.ToTable("patient_read_models");
 
             entity.HasKey(patient => patient.PatientId);
+
+            entity.Property(patient => patient.AggregateVersion)
+                .HasDefaultValue(1)
+                .IsConcurrencyToken()
+                .IsRequired();
 
             entity.Property(patient => patient.PatientId)
                 .ValueGeneratedNever();

@@ -5,4 +5,8 @@ public sealed record PatientUpdated(
     string FirstName,
     string LastName,
     string Email,
-    string Phone);
+    string Phone)
+{
+    public int AggregateVersion { get; init; } = 1;
+    public bool IsActive { get; init; } = true;
+}

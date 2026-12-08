@@ -47,17 +47,20 @@ public class Patient(string firstName, string middleName, string lastName, DateO
         State = state;
         ZipCode = zipCode;
         UpdatedAt = DateTime.UtcNow;
+        IncrementAggregateVersion();
     }
 
     public void Activate()
     {
         IsActive = true;
         UpdatedAt = DateTime.UtcNow;
+        IncrementAggregateVersion();
     }
 
     public void Deactivate()
     {
         IsActive = false;
         UpdatedAt = DateTime.UtcNow;
+        IncrementAggregateVersion();
     }
 }

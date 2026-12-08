@@ -29,7 +29,10 @@ public sealed class UpdateAppointmentHandler(
         appointment.UpdateSchedule(request.DoctorId, startAt, endAt);
         await appointmentRepository.UpdateAsync(appointment, cancellationToken);
         await publishEndpoint.Publish(new AppointmentUpdated(
-            appointment.Id, appointment.PatientId, appointment.DoctorId, appointment.StartAt, appointment.EndAt), cancellationToken);
+            appointment.Id, appointment.PatientId, appointment.DoctorId, appointment.StartAt, appointment.EndAt)
+        {
+            AggregateVersion = appointment.AggregateVersion
+        }, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return AppointmentResponse.From(appointment);
     }

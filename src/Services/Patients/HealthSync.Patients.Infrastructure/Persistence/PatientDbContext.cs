@@ -41,6 +41,11 @@ public sealed class PatientDbContext(DbContextOptions<PatientDbContext> options)
 
             entity.HasKey(patient => patient.Id);
 
+            entity.Property(patient => patient.AggregateVersion)
+                .HasDefaultValue(1)
+                .IsConcurrencyToken()
+                .IsRequired();
+
             entity.Property(patient => patient.FirstName)
                 .HasMaxLength(100)
                 .IsRequired();

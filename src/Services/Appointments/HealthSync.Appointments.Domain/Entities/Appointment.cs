@@ -35,6 +35,7 @@ public sealed partial class Appointment : AggregateRoot<Guid>
         DoctorId = doctorId;
         StartAt = startAt;
         EndAt = endAt;
+        IncrementAggregateVersion();
     }
 
     public void Cancel()
@@ -44,6 +45,7 @@ public sealed partial class Appointment : AggregateRoot<Guid>
         if (Status == AppointmentStatus.Completed)
             throw new AppointmentAlreadyCompletedException(Id);
         Status = AppointmentStatus.Cancelled;
+        IncrementAggregateVersion();
     }
 
     public void Complete()
@@ -55,5 +57,6 @@ public sealed partial class Appointment : AggregateRoot<Guid>
         if (EndAt > DateTimeOffset.UtcNow)
             throw new AppointmentNotCompletableException(Id);
         Status = AppointmentStatus.Completed;
+        IncrementAggregateVersion();
     }
 }

@@ -38,7 +38,10 @@ public sealed class UpdateDoctorHandler(
         await doctorRepository.UpdateAsync(doctor, cancellationToken);
         await publishEndpoint.Publish(new DoctorUpdated(
             doctor.Id, doctor.FirstName, doctor.LastName, doctor.Email,
-            doctor.Specialty, doctor.LicenseNumber, doctor.PhoneNumber), cancellationToken);
+            doctor.Specialty, doctor.LicenseNumber, doctor.PhoneNumber)
+        {
+            AggregateVersion = doctor.AggregateVersion
+        }, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return DoctorResponse.From(doctor);
     }

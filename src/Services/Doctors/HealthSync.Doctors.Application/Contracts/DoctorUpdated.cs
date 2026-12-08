@@ -7,4 +7,7 @@ public sealed record DoctorUpdated(
     string Email,
     string Specialty,
     string LicenseNumber,
-    string Phone);
+    string Phone)
+{
+    public int AggregateVersion { get; init; } = 1;
+}
