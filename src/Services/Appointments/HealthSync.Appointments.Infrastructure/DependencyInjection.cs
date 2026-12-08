@@ -11,6 +11,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using System.Reflection;
 using HealthSync.Appointments.Infrastructure.Persistence.Services;
+using HealthSync.Appointments.Infrastructure.Messaging.Services;
 
 namespace HealthSync.Appointments.Infrastructure;
 
@@ -32,6 +33,7 @@ public static class DependencyInjection
 
         services.AddScoped<IAppointmentRepository, AppointmentRepository>();
         services.AddScoped<IAppointmentAvailabilityChecker, AppointmentAvailabilityChecker>();
+        services.AddScoped<IPatientReadModelService, PatientReadModelService>();
         services.AddScoped(provider =>
             new EfUnitOfWork(provider.GetRequiredService<AppointmentDbContext>()));
         services.AddScoped<IUnitOfWork>(provider => provider.GetRequiredService<EfUnitOfWork>());

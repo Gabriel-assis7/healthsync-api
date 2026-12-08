@@ -21,7 +21,9 @@ public sealed class CancelAppointmentHandler(
             return null;
         appointment.Cancel();
         await appointmentRepository.UpdateAsync(appointment, cancellationToken);
-        await publishEndpoint.Publish(new AppointmentCancelled(appointment.Id), cancellationToken);
+        await publishEndpoint.Publish(
+            new AppointmentCancelled(appointment.Id) { AggregateVersion = appointment.AggregateVersion },
+            cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return AppointmentResponse.From(appointment);
     }

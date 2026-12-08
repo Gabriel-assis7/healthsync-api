@@ -17,15 +17,6 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-var logger = app.Services.GetRequiredService<ILogger<Program>>();
-
-logger.LogTrace("Trace test");
-logger.LogDebug("Debug test");
-logger.LogInformation("Information test");
-logger.LogWarning("Warning test");
-logger.LogError("Error test");
-logger.LogCritical("Critical test");
-
 app.MapPatientEndpoints();
 
 await app.RunAsync();

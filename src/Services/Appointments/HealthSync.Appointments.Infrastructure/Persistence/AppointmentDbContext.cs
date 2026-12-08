@@ -20,6 +20,10 @@ public sealed class AppointmentDbContext(DbContextOptions<AppointmentDbContext> 
         var appointment = modelBuilder.Entity<Appointment>();
         appointment.ToTable("appointments");
         appointment.HasKey(entity => entity.Id);
+        appointment.Property(entity => entity.AggregateVersion)
+            .HasDefaultValue(1)
+            .IsConcurrencyToken()
+            .IsRequired();
         appointment.Property(entity => entity.PatientId).IsRequired();
         appointment.Property(entity => entity.DoctorId).IsRequired();
         appointment.Property(entity => entity.StartAt).IsRequired();
@@ -35,6 +39,10 @@ public sealed class AppointmentDbContext(DbContextOptions<AppointmentDbContext> 
         var patient = modelBuilder.Entity<PatientReadModel>();
         patient.ToTable("patients");
         patient.HasKey(entity => entity.PatientId);
+        patient.Property(entity => entity.AggregateVersion)
+            .HasDefaultValue(1)
+            .IsConcurrencyToken()
+            .IsRequired();
         patient.Property(entity => entity.PatientId).IsRequired();
         patient.Property(entity => entity.FirstName)
             .HasMaxLength(100)
@@ -48,6 +56,10 @@ public sealed class AppointmentDbContext(DbContextOptions<AppointmentDbContext> 
         var doctor = modelBuilder.Entity<DoctorReadModel>();
         doctor.ToTable("doctors");
         doctor.HasKey(entity => entity.DoctorId);
+        doctor.Property(entity => entity.AggregateVersion)
+            .HasDefaultValue(1)
+            .IsConcurrencyToken()
+            .IsRequired();
         doctor.Property(entity => entity.DoctorId).IsRequired();
         doctor.Property(entity => entity.FirstName)
             .HasMaxLength(100)

@@ -24,7 +24,9 @@ public sealed class DeactivatePatientHandler(
             ?? throw new PatientNotFoundException(request.PatientId);
         patient.Deactivate();
         await patientRepository.UpdateAsync(patient, cancellationToken);
-        await publishEndpoint.Publish(new PatientDeleted(patient.Id), cancellationToken);
+        await publishEndpoint.Publish(
+            new PatientDeleted(patient.Id) { AggregateVersion = patient.AggregateVersion },
+            cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
         return PatientResponse.From(patient);

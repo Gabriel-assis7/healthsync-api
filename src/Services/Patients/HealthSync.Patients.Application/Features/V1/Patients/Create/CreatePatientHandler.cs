@@ -68,7 +68,8 @@ public class CreatePatientHandler(
     private Task PublishPatientCreatedAsync(Patient patient, CancellationToken cancellationToken) => _publishEndpoint.Publish(
             new PatientCreated(
                 patient.Id,
-                $"{patient.FirstName} {patient.LastName}",
+                patient.FirstName,
+                patient.LastName,
                 patient.Email,
                 patient.PhoneNumber),
             cancellationToken);

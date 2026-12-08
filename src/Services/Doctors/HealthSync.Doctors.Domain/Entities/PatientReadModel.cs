@@ -8,6 +8,7 @@ public sealed class PatientReadModel
     public string Email { get; private set; } = string.Empty;
     public string Phone { get; private set; } = string.Empty;
     public bool IsActive { get; private set; }
+    public int AggregateVersion { get; private set; } = 1;
 
     private PatientReadModel() { }
 
@@ -17,7 +18,8 @@ public sealed class PatientReadModel
         string lastName,
         string email,
         string phone,
-        bool isActive)
+        bool isActive,
+        int aggregateVersion = 1)
     {
         PatientId = patientId;
         FirstName = firstName;
@@ -25,6 +27,7 @@ public sealed class PatientReadModel
         Email = email;
         Phone = phone;
         IsActive = isActive;
+        AggregateVersion = aggregateVersion;
     }
 
     public void Deactivate()

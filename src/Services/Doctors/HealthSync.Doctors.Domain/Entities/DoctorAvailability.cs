@@ -13,6 +13,7 @@ public sealed class DoctorAvailability
         CreatedAt = DateTime.UtcNow;
     }
 
+    public int AggregateVersion { get; private set; } = 1;
     public Guid Id { get; private set; }
     public Guid DoctorId { get; private set; }
     public DateTimeOffset StartAt { get; private set; }
@@ -25,5 +26,6 @@ public sealed class DoctorAvailability
         StartAt = startAt;
         EndAt = endAt;
         UpdatedAt = DateTime.UtcNow;
+        AggregateVersion = checked(AggregateVersion + 1);
     }
 }

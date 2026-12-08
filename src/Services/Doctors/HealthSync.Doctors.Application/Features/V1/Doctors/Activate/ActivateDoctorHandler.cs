@@ -21,7 +21,9 @@ public sealed class ActivateDoctorHandler(
             ?? throw new DoctorNotFoundException(request.DoctorId);
         doctor.Activate();
         await doctorRepository.UpdateAsync(doctor, cancellationToken);
-        await publishEndpoint.Publish(new DoctorActivated(doctor.Id), cancellationToken);
+        await publishEndpoint.Publish(
+            new DoctorActivated(doctor.Id) { AggregateVersion = doctor.AggregateVersion },
+            cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return DoctorResponse.From(doctor);
     }

@@ -8,7 +8,14 @@ public abstract class AggregateRoot<TId>(TId id) : Entity<TId>(id), IAggregateRo
 {
     private readonly List<IDomainEvent> _domainEvents = [];
 
+    public int AggregateVersion { get; private set; } = 1;
+
     public IReadOnlyCollection<IDomainEvent> DomainEvents => _domainEvents.AsReadOnly();
+
+    protected void IncrementAggregateVersion()
+    {
+        AggregateVersion = checked(AggregateVersion + 1);
+    }
 
     protected void AddDomainEvent(IDomainEvent domainEvent)
     {

@@ -33,12 +33,14 @@ public sealed class Doctor(string firstName, string lastName, string email, stri
         LicenseNumber = licenseNumber;
         ClinicAddress = clinicAddress;
         UpdatedAt = DateTime.UtcNow;
+        IncrementAggregateVersion();
     }
 
     public void Activate()
     {
         IsActive = true;
         UpdatedAt = DateTime.UtcNow;
+        IncrementAggregateVersion();
     }
 
     public void Deactivate()
@@ -50,5 +52,6 @@ public sealed class Doctor(string firstName, string lastName, string email, stri
 
         IsActive = false;
         UpdatedAt = DateTime.UtcNow;
+        IncrementAggregateVersion();
     }
 }

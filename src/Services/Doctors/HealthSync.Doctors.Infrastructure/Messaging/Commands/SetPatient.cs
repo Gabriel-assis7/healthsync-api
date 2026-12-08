@@ -8,4 +8,5 @@ public class SetPatient
     public required string Email { get; set; }
     public required string Phone { get; set; }
     public bool IsActive { get; set; }
+    public int AggregateVersion { get; set; } = 1;
 }

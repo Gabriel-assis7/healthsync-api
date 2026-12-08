@@ -57,7 +57,11 @@ public sealed class UpdatePatientHandler(
                 patient.FirstName,
                 patient.LastName,
                 patient.Email,
-                patient.PhoneNumber),
+                patient.PhoneNumber)
+            {
+                AggregateVersion = patient.AggregateVersion,
+                IsActive = patient.IsActive
+            },
             cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
